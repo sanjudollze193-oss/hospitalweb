@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Top Hospitals of Coimbatore</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#f4f6f9;
+}
+
+/* LOGIN */
+.login{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:url("image10.png") no-repeat center/cover;
+}
+
+.login-box{
+background:white;
+padding:30px;
+width:350px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+
+.login-box input{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+.login-box button{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-weight:bold;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+}
+
+.google{background:white;border:1px solid #ccc;}
+.facebook{background:#1877f2;color:white;}
+.microsoft{background:#2F2F2F;color:white;}
+
+.error{color:red;}
+#passwordSection{display:none;}
+#main{display:none;}
+
+/* NAV */
+nav{
+background:#0f2027;
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+nav input, nav select{
+padding:8px;
+margin:5px;
+border-radius:5px;
+border:none;
+}
+
+nav button{
+background:red;
+color:white;
+border:none;
+padding:8px 15px;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* CARD */
+.card{
+background:white;
+margin:25px;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:8px;
+margin-bottom:15px;
+}
+
+iframe{
+width:100%;
+height:250px;
+border-radius:10px;
+margin-top:10px;
+border:0;
+}
+
+footer{
+text-align:center;
+padding:25px;
+background:#0f2027;
+color:white;
+margin-top:30px;
+}
+</style>
+
+<script>
+
+/* EMAIL CHECK */
+function checkEmail(){
+let email=document.getElementById("email").value.trim();
+if(email===""){
+document.getElementById("error").innerHTML="You entered wrong email";
+document.getElementById("passwordSection").style.display="none";
+}else{
+document.getElementById("error").innerHTML="";
+document.getElementById("passwordSection").style.display="block";
+}
+}
+
+/* PASSWORD CHECK */
+function checkPassword(){
+let password=document.getElementById("password").value.trim();
+if(password===""){
+document.getElementById("error").innerHTML="You entered wrong password";
+}else{
+document.querySelector(".login").style.display="none";
+document.getElementById("main").style.display="block";
+}
+}
+
+/* SOCIAL LOGIN → OPEN HOSPITAL PAGE */
+
+function googleLogin(){
+document.querySelector(".login").style.display="none";
+document.getElementById("main").style.display="block";
+}
+
+function facebookLogin(){
+document.querySelector(".login").style.display="none";
+document.getElementById("main").style.display="block";
+}
+
+function microsoftLogin(){
+document.querySelector(".login").style.display="none";
+document.getElementById("main").style.display="block";
+}
+
+/* SEARCH */
+function searchHospital(){
+let input=document.getElementById("search").value.toLowerCase();
+let cards=document.getElementsByClassName("card");
+for(let i=0;i<cards.length;i++){
+cards[i].style.display=
+cards[i].innerText.toLowerCase().includes(input)
+? "block" : "none";
+}
+}
+
+/* CATEGORY FILTER */
+function filterCategory(){
+let filter=document.getElementById("category").value;
+let cards=document.getElementsByClassName("card");
+for(let i=0;i<cards.length;i++){
+let type=cards[i].getAttribute("data-type");
+cards[i].style.display=
+(filter==="all"||type===filter)
+? "block" : "none";
+}
+}
+
+/* LOGOUT */
+function logout(){
+location.reload();
+}
+
+</script>
+
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login">
+<div class="login-box">
+
+<h2>🏥 Login to View Hospitals</h2>
+
+<input type="email" id="email" placeholder="Enter Email">
+<button onclick="checkEmail()">Next</button>
+
+<div id="passwordSection">
+<input type="password" id="password" placeholder="Enter Password">
+<button onclick="checkPassword()">Login</button>
+</div>
+
+<p id="error" class="error"></p>
+
+<hr>
+<p><b>OR</b></p>
+
+<button class="google" onclick="googleLogin()">
+<img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" width="20">
+Continue with Google
+</button>
+
+<button class="facebook" onclick="facebookLogin()">
+<img src="https://cdn-icons-png.flaticon.com/512/124/124010.png" width="20">
+Continue with Facebook
+</button>
+
+<button class="microsoft" onclick="microsoftLogin()">
+<img src="https://cdn-icons-png.flaticon.com/512/732/732221.png" width="20">
+Continue with Microsoft
+</button>
+
+</div>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="main">
+
+<nav>
+<h2>🏥 Top Hospitals of Coimbatore</h2>
+<div>
+<input type="text" id="search" placeholder="Search hospital..." onkeyup="searchHospital()">
+<select id="category" onchange="filterCategory()">
+<option value="all">All</option>
+<option value="multi">Multi-Specialty</option>
+<option value="eye">Eye Hospital</option>
+<option value="public">Government</option>
+</select>
+<button onclick="logout()">Logout</button>
+</div>
+</nav>
+
+
+<!-- HOSPITAL WITH 5-LINE PARAGRAPH -->
+<div class="card" data-type="multi">
+<h3>🏥 Ganga Hospital</h3>
+<img src="image1.png">
+
+<p>
+Ganga Hospital is one of the leading orthopedic hospitals in Coimbatore.
+It specializes in trauma care and joint replacement surgeries.
+The hospital is equipped with advanced medical technology.
+Experienced surgeons provide high-quality treatment.
+It is trusted by patients from across India for excellent healthcare services.
+</p>
+
+<p>📍 Address: Mettupalayam Road, Coimbatore</p>
+<p>📞 Contact: 0422-2485000</p>
+<p>🕒 Opening Time: 8:00 AM - 9:00 PM</p>
+
+<iframe src="https://maps.google.com/maps?q=Ganga%20Hospital%20Coimbatore&output=embed"></iframe>
+</div>
+<!-- PSG Hospitals -->
+<div class="card" data-type="multi">
+<h3>🏥 PSG Hospitals</h3>
+<img src="image2.png">
+<p>
+PSG Hospitals is a leading multi-specialty healthcare institution in Coimbatore.
+It provides advanced treatments in cardiology, neurology, and orthopedics.
+The hospital is equipped with modern ICU and emergency facilities.
+Experienced doctors ensure high-quality and compassionate care.
+It is trusted by thousands of patients every year.
+</p>
+<p>📍 Address: Peelamedu, Coimbatore</p>
+<p>📞 Contact: 0422-2570170</p>
+<p>🕒 Opening Time: 7:00 AM - 10:00 PM</p>
+<iframe src="https://maps.google.com/maps?q=PSG%20Hospitals%20Coimbatore&output=embed"></iframe>
+</div>
+
+<!-- KMCH Hospital -->
+<div class="card" data-type="multi">
+<h3>🏥 KMCH Hospital</h3>
+<img src="image3.png">
+<p>
+KMCH is one of South India's largest private hospitals.
+It specializes in cardiology, oncology, and transplant services.
+The hospital has world-class diagnostic and surgical facilities.
+Emergency and trauma services operate round the clock.
+It maintains high standards of medical excellence.
+</p>
+<p>📍 Address: Avinashi Road, Coimbatore</p>
+<p>📞 Contact: 0422-4323800</p>
+<p>🕒 Opening Time: 24 Hours</p>
+<iframe src="https://maps.google.com/maps?q=KMCH%20Hospital%20Coimbatore&output=embed"></iframe>
+</div>
+
+<!-- Sri Ramakrishna Hospital -->
+<div class="card" data-type="multi">
+<h3>🏥 Sri Ramakrishna Hospital</h3>
+<img src="image4.png">
+<p>
+Sri Ramakrishna Hospital offers comprehensive medical services.
+It provides advanced cardiology and oncology treatments.
+Modern surgical units ensure precise medical procedures.
+The hospital emphasizes patient safety and comfort.
+It is widely respected for quality healthcare services.
+</p>
+<p>📍 Address: Avarampalayam Road, Coimbatore</p>
+<p>📞 Contact: 0422-4500000</p>
+<p>🕒 Opening Time: 8:00 AM - 9:30 PM</p>
+<iframe src="https://maps.google.com/maps?q=Sri%20Ramakrishna%20Hospital%20Coimbatore&output=embed"></iframe>
+</div>
+
+<!-- Aravind Eye Hospital -->
+<div class="card" data-type="eye">
+<h3>🏥 Aravind Eye Hospital</h3>
+<img src="image5.png">
+<p>
+Aravind Eye Hospital is globally recognized for excellence in eye care.
+It performs thousands of cataract surgeries annually.
+Advanced retina and corneal treatments are available.
+The hospital conducts regular eye awareness programs.
+It ensures affordable and high-quality vision care.
+</p>
+<p>📍 Address: Avinashi Road, Coimbatore</p>
+<p>📞 Contact: 0422-4360400</p>
+<p>🕒 Opening Time: 8:30 AM - 6:00 PM</p>
+<iframe src="https://maps.google.com/maps?q=Aravind%20Eye%20Hospital%20Coimbatore&output=embed"></iframe>
+</div>
+
+<!-- Government Medical College Hospital -->
+<div class="card" data-type="public">
+<h3>🏥 Government Medical College Hospital</h3>
+<img src="image6.png">
+<p>
+Government Medical College Hospital serves the public with affordable care.
+It offers tertiary healthcare services across multiple specialties.
+The hospital trains medical students and healthcare professionals.
+Emergency services are available 24 hours daily.
+It plays a vital role in public healthcare in Coimbatore.
+</p>
+<p>📍 Address: Trichy Road, Coimbatore</p>
+<p>📞 Contact: 0422-2301393</p>
+<p>🕒 Opening Time: 24 Hours</p>
+<iframe src="https://maps.google.com/maps?q=Government%20Medical%20College%20Hospital%20Coimbatore&output=embed"></iframe>
+</div>
+  <!-- Sankara Eye Hospital -->
+<div class="card" data-type="eye">
+<h3>🏥 Sankara Eye Hospital</h3>
+<img src="image7.png">
+<p>
+Sankara Eye Hospital specializes in advanced ophthalmic treatments.
+It offers cataract, retina, and corneal surgeries.
+Modern eye diagnostic equipment ensures precise care.
+The hospital conducts awareness programs for vision health.
+It is trusted for affordable and quality eye treatment.
+</p>
+<p>📍 Address: Sathy Road, Coimbatore</p>
+<p>📞 Contact: 0422-2666450</p>
+<p>🕒 Opening Time: 9:00 AM - 5:30 PM</p>
+<iframe src="https://maps.google.com/maps?q=Sankara%20Eye%20Hospital%20Coimbatore&output=embed"></iframe>
+</div>
+
+<!-- Lotus Eye Hospital -->
+<div class="card" data-type="eye">
+<h3>🏥 Lotus Eye Hospital</h3>
+<img src="image8.png">
+<p>
+Lotus Eye Hospital provides specialized vision care services.
+It offers cataract and retina treatments with modern technology.
+Experienced ophthalmologists ensure quality patient care.
+The hospital maintains high safety standards.
+It is known for reliable and affordable eye treatment.
+</p>
+<p>📍 Address: RS Puram, Coimbatore</p>
+<p>📞 Contact: 0422-2544680</p>
+<p>🕒 Opening Time: 9:00 AM - 6:00 PM</p>
+<iframe src="https://maps.google.com/maps?q=Lotus%20Eye%20Hospital%20Coimbatore&output=embed"></iframe>
+</div>
+
+<!-- Vasan Eye Care -->
+<div class="card" data-type="eye">
+<h3>🏥 Vasan Eye Care</h3>
+<img src="image9.png">
+<p>
+Vasan Eye Care offers advanced LASIK and cataract surgeries.
+Modern diagnostic tools ensure accurate eye examinations.
+The hospital conducts regular vision screening programs.
+It provides affordable and accessible eye healthcare.
+Patients trust it for high-quality vision correction services.
+</p>
+<p>📍 Address: Gandhipuram, Coimbatore</p>
+<p>📞 Contact: 0422-3989000</p>
+<p>🕒 Opening Time: 9:00 AM - 7:00 PM</p>
+<iframe src="https://maps.google.com/maps?q=Vasan%20Eye%20Care%20Coimbatore&output=embed"></iframe>
+</div>
+
+<!-- Royal Care Hospital -->
+<div class="card" data-type="multi">
+<h3>🏥 Royal Care Hospital</h3>
+<img src="image11.png">
+<p>
+Royal Care Hospital provides advanced multi-specialty services.
+It specializes in cardiology and orthopedic treatments.
+Modern ICU facilities support critical care patients.
+Emergency services operate 24 hours daily.
+The hospital is known for clinical excellence.
+</p>
+<p>📍 Address: Neelambur, Coimbatore</p>
+<p>📞 Contact: 0422-2222222</p>
+<p>🕒 Opening Time: 24 Hours</p>
+<iframe src="https://maps.google.com/maps?q=Royal%20Care%20Hospital%20Coimbatore&output=embed"></iframe>
+</div>
+
+<!-- Hindusthan Hospital -->
+<div class="card" data-type="multi">
+<h3>🏥 Hindusthan Hospital</h3>
+<img src="image12.png">
+<p>
+Hindusthan Hospital offers comprehensive healthcare services.
+It provides general medicine and surgical treatments.
+Modern diagnostic facilities ensure accurate care.
+The hospital prioritizes patient comfort and safety.
+It is a trusted healthcare provider in Coimbatore.
+</p>
+<p>📍 Address: Peelamedu, Coimbatore</p>
+<p>📞 Contact: 0422-4444444</p>
+<p>🕒 Opening Time: 8:00 AM - 8:00 PM</p>
+<iframe src="https://maps.google.com/maps?q=Hindusthan%20Hospital%20Coimbatore&output=embed"></iframe>
+</div>
+  <!-- GKNM Hospital -->
+<div class="card" data-type="multi">
+<h3>🏥 GKNM Hospital</h3>
+<img src="image13.png">
+<p>
+GKNM Hospital offers comprehensive multi-specialty healthcare services.
+It provides advanced surgical and medical treatments.
+Modern ICU facilities support critical care patients.
+The hospital focuses on patient-centered medical care.
+It maintains high standards of healthcare excellence.
+</p>
+<p>📍 Address: Sathy Road, Coimbatore</p>
+<p>📞 Contact: 0422-4250000</p>
+<p>🕒 Opening Time: 24 Hours</p>
+<iframe src="https://maps.google.com/maps?q=GKNM%20Hospital%20Coimbatore&output=embed"></iframe>
+</div>
+
+<!-- NG Hospital -->
+<div class="card" data-type="multi">
+<h3>🏥 NG Hospital</h3>
+<img src="image14.png">
+<p>
+NG Hospital provides advanced healthcare across various specialties.
+It offers cardiology, neurology, and orthopedic services.
+Modern diagnostic labs ensure accurate results.
+Emergency services operate throughout the day.
+It is trusted for quality and compassionate treatment.
+</p>
+<p>📍 Address: Trichy Road, Coimbatore</p>
+<p>📞 Contact: 0422-2595963</p>
+<p>🕒 Opening Time: 8:00 AM - 9:00 PM</p>
+<iframe src="https://maps.google.com/maps?q=NG%20Hospital%20Coimbatore&output=embed"></iframe>
+</div>
+
+<!-- GEM Hospital -->
+<div class="card" data-type="multi">
+<h3>🏥 GEM Hospital</h3>
+<img src="image15.png">
+<p>
+GEM Hospital is renowned for minimally invasive surgeries.
+It specializes in laparoscopic and bariatric procedures.
+Advanced operation theatres ensure precision treatment.
+The hospital promotes innovative surgical techniques.
+It is widely respected for surgical excellence.
+</p>
+<p>📍 Address: Ramanathapuram, Coimbatore</p>
+<p>📞 Contact: 0422-2324100</p>
+<p>🕒 Opening Time: 9:00 AM - 8:00 PM</p>
+<iframe src="https://maps.google.com/maps?q=GEM%20Hospital%20Coimbatore&output=embed"></iframe>
+</div>
+
+<!-- Sree Abirami Hospital -->
+<div class="card" data-type="multi">
+<h3>🏥 Sree Abirami Hospital</h3>
+<img src="image16.png">
+<p>
+Sree Abirami Hospital provides quality healthcare services.
+It offers surgical and general medical treatments.
+Modern equipment ensures accurate diagnosis.
+The hospital emphasizes patient safety and comfort.
+It is known for affordable and reliable care.
+</p>
+<p>📍 Address: Madukkarai Road, Coimbatore</p>
+<p>📞 Contact: 0422-2466666</p>
+<p>🕒 Opening Time: 8:00 AM - 8:00 PM</p>
+<iframe src="https://maps.google.com/maps?q=Sree%20Abirami%20Hospital%20Coimbatore&output=embed"></iframe>
+</div>
+
+<!-- Rajam Medical Centre -->
+<div class="card" data-type="multi">
+<h3>🏥 Rajam Medical Centre</h3>
+<img src="image17.png">
+<p>
+Rajam Medical Centre provides comprehensive healthcare services.
+It offers diagnostic and surgical treatments.
+Modern imaging facilities ensure accurate care.
+The hospital prioritizes patient safety and comfort.
+It is trusted by families in Coimbatore.
+</p>
+<p>📍 Address: Pollachi Main Road, Coimbatore</p>
+<p>📞 Contact: 0422-2600000</p>
+<p>🕒 Opening Time: 9:00 AM - 8:00 PM</p>
+<iframe src="https://maps.google.com/maps?q=Rajam%20Medical%20Centre%20Coimbatore&output=embed"></iframe>
+</div>
+
+<!-- Deepam Hospital -->
+<div class="card" data-type="multi">
+<h3>🏥 Deepam Hospital</h3>
+<img src="image18.png">
+<p>
+Deepam Hospital offers multi-specialty healthcare services.
+It provides general medicine and emergency treatments.
+Advanced laboratory facilities support diagnosis.
+The hospital ensures compassionate patient care.
+It is a reliable healthcare provider in Coimbatore.
+</p>
+<p>📍 Address: Gandhipuram, Coimbatore</p>
+<p>📞 Contact: 0422-2233333</p>
+<p>🕒 Opening Time: 8:00 AM - 9:00 PM</p>
+<iframe src="https://maps.google.com/maps?q=Deepam%20Hospital%20Coimbatore&output=embed"></iframe>
+</div>
+  
+<footer><!-- Ashwin Hospital -->
+<div class="card" data-type="multi">
+<h3>🏥 Ashwin Hospital</h3>
+<img src="image19.png">
+<p>
+Ashwin Hospital offers multi-specialty medical services in Coimbatore.
+It provides general medicine, orthopedics, and surgical treatments.
+Modern diagnostic facilities ensure accurate healthcare.
+Emergency services are available throughout the day.
+It is trusted for reliable and quality patient care.
+</p>
+<p>📍 Address: Gandhipuram, Coimbatore</p>
+<p>📞 Contact: 0422-2525252</p>
+<p>🕒 Opening Time: 8:00 AM - 9:00 PM</p>
+<iframe src="https://maps.google.com/maps?q=Ashwin%20Hospital%20Coimbatore&output=embed"></iframe>
+</div>
+
+<!-- VGM Hospital -->
+<div class="card" data-type="multi">
+<h3>🏥 VGM Hospital</h3>
+<img src="image20.png">
+<p>
+VGM Hospital provides comprehensive healthcare services.
+It offers surgical and emergency medical care.
+Advanced ICU facilities support critical patients.
+The hospital focuses on quality and compassionate treatment.
+It is a respected healthcare provider in Coimbatore.
+</p>
+<p>📍 Address: NSR Road, Coimbatore</p>
+<p>📞 Contact: 0422-2547777</p>
+<p>🕒 Opening Time: 8:00 AM - 9:00 PM</p>
+<iframe src="https://maps.google.com/maps?q=VGM%20Hospital%20Coimbatore&output=embed"></iframe>
+</div>
+
+<!-- Kauvery Hospital -->
+<div class="card" data-type="multi">
+<h3>🏥 Kauvery Hospital</h3>
+<img src="image10.png">
+<p>
+Kauvery Hospital is a reputed multi-specialty healthcare center.
+It specializes in cardiology, oncology, and nephrology services.
+Modern diagnostic equipment ensures accurate treatment.
+Emergency and ICU services operate 24 hours daily.
+It maintains high standards of medical excellence.
+</p>
+<p>📍 Address: Alwarpet Road, Coimbatore</p>
+<p>📞 Contact: 0422-4004000</p>
+<p>🕒 Opening Time: 24 Hours</p>
+<iframe src="https://maps.google.com/maps?q=Kauvery%20Hospital%20Coimbatore&output=embed"></iframe>
+</div>
+
+<!-- Park Hospital -->
+<div class="card" data-type="multi">
+<h3>🏥 Park Hospital</h3>
+<img src="image22.png">
+<p>
+Park Hospital offers comprehensive medical services.
+It provides orthopedic and internal medicine treatments.
+Modern imaging facilities ensure accurate diagnosis.
+Emergency services operate round the clock.
+The hospital ensures patient-focused healthcare.
+</p>
+<p>📍 Address: Aerodrome Road, Coimbatore</p>
+<p>📞 Contact: 0422-2627788</p>
+<p>🕒 Opening Time: 8:30 AM - 9:00 PM</p>
+<iframe src="https://maps.google.com/maps?q=Park%20Hospital%20Coimbatore&output=embed"></iframe>
+</div>
+!-- KG Hospital -->
+<div class="card" data-type="multi">
+<h3>🏥 KG Hospital</h3>
+<img src="image23.png">
+<p>
+KG Hospital is one of the oldest private hospitals in Coimbatore.
+It offers multi-specialty healthcare services.
+Modern diagnostic facilities ensure accurate treatment.
+Emergency services operate round the clock.
+It is trusted for reliable and affordable care.
+</p>
+<p>📍 Address: Arts College Road, Coimbatore</p>
+<p>📞 Contact: 0422-2212121</p>
+<p>🕒 Opening Time: 24 Hours</p>
+<iframe src="https://maps.google.com/maps?q=KG%20Hospital%20Coimbatore&output=embed"></iframe>
+</div>
+<!-- The Eye Foundation -->
+<div class="card" data-type="eye">
+<h3>🏥 The Eye Foundation</h3>
+<img src="image24.png">
+<p>
+The Eye Foundation specializes in advanced eye treatments.
+It offers cataract and retina surgeries.
+Modern ophthalmic equipment ensures precise diagnosis.
+Experienced doctors provide quality vision care.
+It is trusted for safe and effective eye services.
+</p>
+<p>📍 Address: RS Puram, Coimbatore</p>
+<p>📞 Contact: 0422-4242000</p>
+<p>🕒 Opening Time: 9:00 AM - 6:00 PM</p>
+<iframe src="https://maps.google.com/maps?q=The%20Eye%20Foundation%20Coimbatore&output=embed"></iframe>
+</div>
+
+<!-- ESI Hospital -->
+<div class="card" data-type="public">
+<h3>🏥 ESI Hospital</h3>
+<img src="image25.png">
+<p>
+ESI Hospital provides healthcare services for insured employees.
+It offers maternity, surgical, and medical treatments.
+Government-supported healthcare ensures affordability.
+Emergency services operate round the clock.
+It plays a vital role in employee health services.
+</p>
+<p>📍 Address: Singanallur, Coimbatore</p>
+<p>📞 Contact: 0422-2572333</p>
+<p>🕒 Opening Time: 24 Hours</p>
+<iframe src="https://maps.google.com/maps?q=ESI%20Hospital%20Coimbatore&output=embed"></iframe>
+</div>
+<hr>
+<h3>🎓 Project Work Details</h3>
+<p><strong>👩‍💻 Work Done By:</strong> SANJANA P</p>
+<p><strong>🏫 Studying At:</strong> Hindusthan Institute of Technology, Coimbatore</p>
+<p><strong>💻 Department:</strong> Information Technology</p>
+<p>🙏✨ Thank You for Visiting ✨🙏</p>
+</footer>
+
+</div>
+
+</body>
+</html>
